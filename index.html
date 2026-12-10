@@ -24,13 +24,14 @@
 html,body{margin:0; height:100%}
 body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--ink); overscroll-behavior:none}
 button{font:inherit; color:inherit; border:0; background:none; cursor:pointer; touch-action:manipulation}
-body.locked{position:fixed; inset:0; overflow:hidden}
+body.locked{position:fixed; inset:0; overflow:hidden; background:var(--navy)}
+html{background:var(--navy)}
 input,textarea,select{font:inherit; color:var(--ink)}
 .hidden{display:none!important}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:600; margin:0}
 
 /* ---------- Écrans NIP ---------- */
-.gate{position:fixed; top:0; left:0; right:0; height:100vh; height:100dvh; overflow:hidden; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; background:var(--navy); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:calc(24px + var(--safe-t)) 24px calc(24px + var(--safe-b)); z-index:50; text-align:center}
+.gate{position:fixed; top:0; left:0; right:0; bottom:0; min-height:100%; overflow:hidden; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; background:var(--navy); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:calc(24px + var(--safe-t)) 24px calc(24px + var(--safe-b)); z-index:50; text-align:center}
 .gate h1{font-size:26px; margin-bottom:6px}
 .gate p{opacity:.8; margin:0 0 min(22px,2.5dvh); max-width:320px}
 .dots{display:flex; justify-content:center; gap:14px; margin-bottom:min(28px,3.5dvh)}
@@ -279,7 +280,7 @@ textarea.big{min-height:150px}
 const $ = s => document.querySelector(s);
 const TE = new TextEncoder(), TD = new TextDecoder();
 const META = 'jdb_meta', GUARD = 'jdb_guard', PREFS = 'jdb_prefs';
-const VERSION = 'v1.2';
+const VERSION = 'v1.3';
 const PIN_ITER = 310000, REC_ITER = 150000;
 const MOODS = ['😞','😕','😐','🙂','😄'];
 const DEFAULT_TAGS = ['MAP','Consultant','NADCAP','Perso'];
