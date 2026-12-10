@@ -43,6 +43,7 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:600; margin:0}
 .pad button:active,.pad button.hit{background:rgba(255,255,255,.28)}
 .pad button.blank{visibility:hidden}
 .gate .link{margin-top:min(24px,2.5dvh); padding:8px; color:var(--gold); text-decoration:underline; font-size:15px}
+.gate .ver{position:absolute; left:0; right:0; bottom:calc(10px + var(--safe-b)); font-size:12px; opacity:.55}
 .gate .msg{min-height:22px; color:#ffd27a; margin-top:14px; font-size:14px}
 .reckey{-webkit-user-select:all;font:600 19px/1.6 ui-monospace,Menlo,monospace; background:rgba(255,255,255,.1); padding:14px 16px; border-radius:12px; letter-spacing:1px; user-select:all; -webkit-user-select:all; word-break:break-word; max-width:340px}
 .gate .btn{margin-top:16px}
@@ -172,6 +173,7 @@ textarea.big{min-height:150px}
   <div class="msg" id="gateMsg"></div>
   <button class="link" id="forgot">NIP oublié?</button>
   <button class="link hidden" id="restoreFromGate">Restaurer une sauvegarde</button>
+  <div class="ver" id="gateVer"></div>
 </section>
 
 <!-- ===== Accueil ===== -->
@@ -252,7 +254,7 @@ textarea.big{min-height:150px}
     <div class="row"><span>Photos</span><span id="stPhotos">0</span></div>
     <button class="row" id="wipe" style="color:var(--danger)"><span>Tout effacer sur ce téléphone</span></button>
   </div>
-  <div class="note" style="text-align:center; margin:14px 0 calc(30px + var(--safe-b))">Journal de bord · v1.1 · données chiffrées (AES-256) et gardées sur ce téléphone seulement</div>
+  <div class="note" style="text-align:center; margin:14px 0 calc(30px + var(--safe-b))">Journal de bord · <span class="vnum"></span> · données chiffrées (AES-256) et gardées sur ce téléphone seulement</div>
 </div>
 
 <input type="file" id="bkFile" accept=".json,application/json" class="hidden">
@@ -277,6 +279,7 @@ textarea.big{min-height:150px}
 const $ = s => document.querySelector(s);
 const TE = new TextEncoder(), TD = new TextDecoder();
 const META = 'jdb_meta', GUARD = 'jdb_guard', PREFS = 'jdb_prefs';
+const VERSION = 'v1.2';
 const PIN_ITER = 310000, REC_ITER = 150000;
 const MOODS = ['😞','😕','😐','🙂','😄'];
 const DEFAULT_TAGS = ['MAP','Consultant','NADCAP','Perso'];
@@ -719,6 +722,7 @@ function ask({title,text='',input=null,ok='OK'}){
 
 /* ---------- démarrage ---------- */
 buildPad();
+$('#gateVer').textContent='Journal de bord · '+VERSION; document.querySelectorAll('.vnum').forEach(n=>n.textContent=VERSION);
 if(!crypto?.subtle){ document.body.innerHTML='<p style="padding:30px">Cette app doit être ouverte en HTTPS (ex. GitHub Pages) pour pouvoir chiffrer ton journal.</p>'; }
 else if(getJSON(META)) gate('Journal de bord','Entre ton NIP','unlock');
 else gate('Bienvenue 👋','Choisis un NIP à 6 chiffres pour protéger ton journal','new1');

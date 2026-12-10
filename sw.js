@@ -1,6 +1,6 @@
 // Service worker : fait fonctionner l'app hors ligne.
 // Réseau d'abord (pour recevoir les mises à jour), sinon la copie en cache.
-const CACHE = 'journal-v2';
+const CACHE = 'journal-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
