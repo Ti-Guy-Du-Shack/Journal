@@ -23,27 +23,28 @@
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0; height:100%}
 body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--paper); color:var(--ink); overscroll-behavior:none}
-button{font:inherit; color:inherit; border:0; background:none; cursor:pointer}
+button{font:inherit; color:inherit; border:0; background:none; cursor:pointer; touch-action:manipulation}
+body.locked{position:fixed; inset:0; overflow:hidden}
 input,textarea,select{font:inherit; color:var(--ink)}
 .hidden{display:none!important}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:600; margin:0}
 
 /* ---------- Écrans NIP ---------- */
-.gate{position:fixed; inset:0; background:var(--navy); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:calc(24px + var(--safe-t)) 24px calc(24px + var(--safe-b)); z-index:50; text-align:center}
+.gate{position:fixed; top:0; left:0; right:0; height:100vh; height:100dvh; overflow:hidden; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; background:var(--navy); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:calc(24px + var(--safe-t)) 24px calc(24px + var(--safe-b)); z-index:50; text-align:center}
 .gate h1{font-size:26px; margin-bottom:6px}
-.gate p{opacity:.8; margin:0 0 22px; max-width:320px}
-.dots{display:flex; gap:14px; margin-bottom:28px}
+.gate p{opacity:.8; margin:0 0 min(22px,2.5dvh); max-width:320px}
+.dots{display:flex; gap:14px; margin-bottom:min(28px,3.5dvh)}
 .dots span{width:15px; height:15px; border-radius:50%; border:2px solid #fff; transition:.15s}
 .dots span.on{background:var(--gold); border-color:var(--gold)}
 .dots.shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
-.pad{display:grid; grid-template-columns:repeat(3,76px); gap:16px}
-.pad button{height:76px; border-radius:50%; background:rgba(255,255,255,.1); font-size:28px; color:#fff}
-.pad button:active{background:rgba(255,255,255,.28)}
+.pad{--k:min(76px,22vw,10.5dvh); display:grid; grid-template-columns:repeat(3,var(--k)); gap:min(16px,2dvh) 16px}
+.pad button{height:var(--k); width:var(--k); touch-action:manipulation; border-radius:50%; background:rgba(255,255,255,.1); font-size:28px; color:#fff}
+.pad button:active,.pad button.hit{background:rgba(255,255,255,.28)}
 .pad button.blank{visibility:hidden}
-.gate .link{margin-top:24px; color:var(--gold); text-decoration:underline; font-size:15px}
+.gate .link{margin-top:min(24px,2.5dvh); padding:8px; color:var(--gold); text-decoration:underline; font-size:15px}
 .gate .msg{min-height:22px; color:#ffd27a; margin-top:14px; font-size:14px}
-.reckey{font:600 19px/1.6 ui-monospace,Menlo,monospace; background:rgba(255,255,255,.1); padding:14px 16px; border-radius:12px; letter-spacing:1px; user-select:all; -webkit-user-select:all; word-break:break-word; max-width:340px}
+.reckey{-webkit-user-select:all;font:600 19px/1.6 ui-monospace,Menlo,monospace; background:rgba(255,255,255,.1); padding:14px 16px; border-radius:12px; letter-spacing:1px; user-select:all; -webkit-user-select:all; word-break:break-word; max-width:340px}
 .gate .btn{margin-top:16px}
 .gate label{display:flex; gap:10px; align-items:center; justify-content:center; margin-top:18px; font-size:15px}
 
@@ -65,7 +66,6 @@ main{padding:12px 16px calc(100px + var(--safe-b))}
 .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 15px; margin-bottom:10px; display:block; width:100%; text-align:left}
 .card .d{display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:600}
 .card .d small{font-weight:400; color:var(--muted)}
-.card .p{color:var(--muted); font-size:14.5px; margin-top:4px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-line}
 .card .t{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
 .tag{font-size:12px; padding:2px 9px; border-radius:999px; background:rgba(201,162,39,.18); color:var(--ink)}
 .empty{text-align:center; color:var(--muted); padding:40px 20px}
@@ -134,6 +134,7 @@ textarea.big{min-height:150px}
 .modal input{width:100%; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--paper); margin-bottom:14px; font-size:18px}
 .modal .acts{display:flex; gap:10px}
 .modal .acts .btn{flex:1}
+.veil{position:fixed; inset:0; background:var(--navy); z-index:80}
 .toast{position:fixed; left:50%; bottom:calc(90px + var(--safe-b)); transform:translateX(-50%); background:#1d2430; color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; z-index:70; opacity:0; transition:.25s; pointer-events:none}
 .toast.on{opacity:1}
 
@@ -251,7 +252,7 @@ textarea.big{min-height:150px}
     <div class="row"><span>Photos</span><span id="stPhotos">0</span></div>
     <button class="row" id="wipe" style="color:var(--danger)"><span>Tout effacer sur ce téléphone</span></button>
   </div>
-  <div class="note" style="text-align:center; margin:14px 0 calc(30px + var(--safe-b))">Journal de bord · v1.0 · données chiffrées (AES-256) et gardées sur ce téléphone seulement</div>
+  <div class="note" style="text-align:center; margin:14px 0 calc(30px + var(--safe-b))">Journal de bord · v1.1 · données chiffrées (AES-256) et gardées sur ce téléphone seulement</div>
 </div>
 
 <input type="file" id="bkFile" accept=".json,application/json" class="hidden">
@@ -261,6 +262,7 @@ textarea.big{min-height:150px}
   <input id="mInput" class="hidden" autocomplete="off">
   <div class="acts"><button class="btn ghost" id="mCancel">Annuler</button><button class="btn" id="mOk">OK</button></div>
 </div></div>
+<div class="veil hidden" id="veil"></div>
 <div class="toast" id="toast"></div>
 <div id="print"></div>
 
@@ -336,9 +338,10 @@ let pinBuf='', pinMode='unlock', firstPin='', busy=false;
 function buildPad(){
   const keys=['1','2','3','4','5','6','7','8','9','','0','⌫'];
   $('#pad').innerHTML = keys.map(k=>`<button data-k="${k}" class="${k?'':'blank'}">${k}</button>`).join('');
-  $('#pad').onclick = e => { const k=e.target.dataset?.k; if(k===undefined||busy) return;
+  $('#pad').addEventListener('pointerdown', e => { const b=e.target.closest('button'); const k=b?.dataset.k; if(k===undefined||busy) return;
+    e.preventDefault(); b.classList.add('hit'); setTimeout(()=>b.classList.remove('hit'),120);
     if(k==='⌫') pinBuf=pinBuf.slice(0,-1); else if(k && pinBuf.length<6) pinBuf+=k;
-    drawDots(); if(pinBuf.length===6) setTimeout(onPin,80); };
+    drawDots(); if(pinBuf.length===6) setTimeout(onPin,80); });
 }
 function drawDots(){ [...$('#dots').children].forEach((s,i)=>s.classList.toggle('on',i<pinBuf.length)); }
 function shake(msg){ $('#gateMsg').textContent=msg||''; const d=$('#dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); pinBuf=''; drawDots(); }
@@ -349,6 +352,7 @@ function gate(title, text, mode){
   $('#forgot').classList.toggle('hidden', mode!=='unlock');
   $('#restoreFromGate').classList.toggle('hidden', mode!=='new1');
   $('#gate').classList.remove('hidden');
+  document.activeElement?.blur?.(); document.body.classList.add('locked'); window.scrollTo(0,0);
 }
 
 async function onPin(){
@@ -369,7 +373,7 @@ async function onPin(){
   if(pinMode==='reset2'){
     if(pin!==firstPin){ gate('Nouveau NIP','Les deux NIP ne concordaient pas. On recommence.','reset1'); return; }
     const meta=getJSON(META); meta.pin=await wrapRaw(pin,PIN_ITER,rawKey); setJSON(META,meta);
-    toast('NIP changé'); if(!$('#app').classList.contains('hidden')) { $('#gate').classList.add('hidden'); } else enterApp();
+    toast('NIP changé'); if(!$('#app').classList.contains('hidden')) { $('#gate').classList.add('hidden'); document.body.classList.remove('locked'); } else enterApp();
     return;
   }
   // déverrouillage
@@ -395,7 +399,7 @@ function showRecovery(key, after){
   const ok=$('#recOk'), done=$('#recDone'); ok.checked=false; done.disabled=true; done.style.opacity=.5;
   ok.onchange=()=>{ done.disabled=!ok.checked; done.style.opacity=ok.checked?1:.5; };
   $('#copyRec').onclick=async()=>{ try{ await navigator.clipboard.writeText(key); toast('Clé copiée'); }catch{ toast('Sélectionne la clé pour la copier'); } };
-  done.onclick=()=>{ $('#recoveryUI').classList.add('hidden'); $('#gate').classList.add('hidden'); after(); };
+  done.onclick=()=>{ $('#recoveryUI').classList.add('hidden'); $('#gate').classList.add('hidden'); document.body.classList.remove('locked'); after(); };
   $('#gate').classList.remove('hidden');
 }
 
@@ -417,7 +421,7 @@ async function enterApp(){
   entries.clear();
   const recs = await dbAll('entries');
   for(const r of recs){ try{ const e=JSON.parse(TD.decode(await open_(dataKey,r.iv,r.ct))); entries.set(e.id,e); }catch(err){ console.warn('Journée illisible',r.id); } }
-  $('#gate').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#gate').classList.add('hidden'); $('#app').classList.remove('hidden'); document.body.classList.remove('locked');
   render(); armIdle();
   navigator.storage?.persist?.();
 }
@@ -438,8 +442,8 @@ const prefs = () => getJSON(PREFS,{autoLock:5});
 function armIdle(){ clearTimeout(idleT); if(dataKey) idleT=setTimeout(lock, prefs().autoLock*60000); }
 ['pointerdown','keydown','input','scroll'].forEach(ev=>document.addEventListener(ev,armIdle,{passive:true,capture:true}));
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){ hiddenAt=Date.now(); if(current && dirty) saveNow(); }
-  else if(dataKey && Date.now()-hiddenAt > 60000) lock();   // 1 min hors de l'app → verrouillé
+  if(document.hidden){ hiddenAt=Date.now(); $('#veil').classList.remove('hidden'); if(current && dirty) saveNow(); }
+  else { if(dataKey && Date.now()-hiddenAt > 60000) lock(); $('#veil').classList.add('hidden'); }   // 1 min hors de l'app → verrouillé
 });
 
 /* =========================================================
@@ -468,11 +472,9 @@ function renderList(){
   if(!entries.size){ $('#main').innerHTML='<div class="empty">Ton journal est vide.<br>Touche <b>＋ Aujourd\'hui</b> pour écrire ta première journée.</div>'; return; }
   if(!list.length){ $('#main').innerHTML='<div class="empty">Aucun résultat.</div>'; return; }
   $('#main').innerHTML = list.map(e=>{
-    const prev = textOf(e) || '(pas de texte)';
     const np=(e.photos||[]).length;
     return `<button class="card" data-id="${e.id}">
       <div class="d"><span>${esc(longDate(e.id))}</span><small>${e.mood?MOODS[e.mood-1]:''}${e.energy?' ⚡'+e.energy:''}${np?' 📷'+np:''}</small></div>
-      <div class="p">${esc(prev.slice(0,260))}</div>
       ${(e.tags||[]).length?`<div class="t">${e.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}
     </button>`; }).join('');
 }
